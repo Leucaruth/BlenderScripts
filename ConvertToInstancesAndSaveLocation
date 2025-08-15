@@ -1,0 +1,17 @@
+import bpy
+import mathutils
+from mathutils import Vector
+
+# Origin object name
+originObj = bpy.data.objects["Sillas.001"]
+
+# Apply data and change rotations
+transformaciones = {}
+for obj in bpy.data.objects:
+    if obj.name.startswith("Sillas.") and obj.name != originObj.name:
+        obj.data = originObj.data
+        posOrigen = obj.location
+        posDestino = Vector((0.0,0.0,0.0))
+        lookAt = posDestino - posOrigen
+        lookAt.z = 0.0
+        obj.rotation_euler = lookAt.to_track_quat('Y','Z').to_euler(obj.rotation_mode)
